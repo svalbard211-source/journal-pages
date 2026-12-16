@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="style.css"><title>Page journal</title></head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <img src="../icons/128.png" alt="" width="36" height="36">
+      <h1 data-t="journalTitle"></h1>
+      <a class="btn" href="options.html" data-t="settings"></a>
+    </div>
+    <input type="search" id="q" data-tp="search">
+    <div id="notice" class="notice hidden" style="margin-top:12px"></div>
+    <div id="days"></div>
+    <p id="empty" class="soft hidden" style="margin-top:24px" data-t="noPages"></p>
+    <div class="foot row">
+      <button id="export" data-t="exportAll"></button>
+      <button id="backup" data-t="backup"></button>
+      <span class="grow"></span>
+      <button id="delete-all" class="danger" data-t="deleteAll"></button>
+    </div>
+    <p id="foot-msg" class="msg"></p>
+  </div>
+  <script type="module" src="journal.js"></script>
+</body>
+</html>

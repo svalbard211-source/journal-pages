@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><title>Page journal</title></head>
+<body class="popup">
+  <div class="head"><img src="../icons/48.png" alt=""><b data-t="appName"></b><button id="pause" class="small"></button></div>
+  <div class="body">
+    <div id="setup" class="hidden"><p data-t="setupFirst"></p><button id="go-setup" class="primary" data-t="startSetup"></button></div>
+    <div id="main">
+      <p id="count" class="soft small"></p>
+      <div class="site" id="site"></div>
+      <div class="soft small" id="status"></div>
+      <div class="stack">
+        <button id="site-act" class="hidden"></button>
+        <button id="site-never" class="hidden" data-t="neverSite"></button>
+        <button id="journal" class="primary" data-t="openJournal"></button>
+        <button id="settings" data-t="settings"></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

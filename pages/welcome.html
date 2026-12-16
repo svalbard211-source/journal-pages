@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="style.css"><title>Page journal</title></head>
+<body>
+  <div class="wrap" style="max-width:640px">
+    <div class="row" style="margin-bottom:14px"><img src="../icons/128.png" alt="" width="48" height="48"><h1 class="grow" data-t="welcomeTitle"></h1></div>
+    <div id="step1">
+      <p data-t="welcomeIntro"></p>
+      <p><b data-t="welcomeLocal"></b></p>
+      <p class="never" data-t="welcomeNever"></p>
+      <h2 data-t="chooseMode"></h2>
+      <div class="choice">
+        <label class="check"><input type="radio" name="mode" value="allowlist" checked><span><b data-t="modeAllowlist"></b><br><span class="soft small" data-t="modeAllowlistHint"></span></span></label>
+        <label class="check"><input type="radio" name="mode" value="all"><span><b data-t="modeAll"></b><br><span class="soft small" data-t="modeAllHint"></span></span></label>
+      </div>
+      <label class="check" style="margin-top:16px"><input type="checkbox" id="keep-search"><span><span data-t="keepSearch"></span><br><span class="soft small" data-t="keepSearchHint"></span></span></label>
+      <p style="margin-top:22px"><button id="start" class="primary" data-t="start"></button></p>
+      <p id="err" class="msg bad hidden" data-t="permissionRefused"></p>
+    </div>
+    <div id="step2" class="hidden card">
+      <h2 style="margin-top:0" data-t="startedTitle"></h2>
+      <p id="started-allowlist" class="notice" data-t="startedAllowlist"></p>
+      <p data-t="startedText"></p>
+      <div class="row"><button id="open-journal" class="primary" data-t="openJournal"></button><button id="open-settings" data-t="settings"></button></div>
+    </div>
+  </div>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

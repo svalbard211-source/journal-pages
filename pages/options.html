@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="style.css"><title>Page journal</title></head>
+<body>
+  <div class="wrap" style="max-width:680px">
+    <div class="top"><img src="../icons/128.png" alt="" width="36" height="36"><h1 data-t="settingsTitle"></h1><a class="btn" href="journal.html" data-t="openJournal"></a></div>
+
+    <div class="card">
+      <h2 style="margin-top:0" data-t="secRecording"></h2>
+      <label data-t="language" for="lang"></label>
+      <select id="lang"><option value="auto" data-t="langAuto"></option><option value="en">English</option><option value="fr">Français</option></select>
+      <div class="choice" style="margin-top:14px">
+        <label class="check"><input type="radio" name="mode" value="allowlist"><span><b data-t="modeAllowlist"></b><br><span class="soft small" data-t="modeAllowlistHint"></span></span></label>
+        <label class="check"><input type="radio" name="mode" value="all"><span><b data-t="modeAll"></b><br><span class="soft small" data-t="modeAllHint"></span></span></label>
+      </div>
+      <label data-t="allowedSites" for="allowed"></label>
+      <textarea id="allowed" data-tp="onePerLine"></textarea>
+      <label data-t="blockedSites" for="blocked"></label>
+      <textarea id="blocked" data-tp="onePerLine"></textarea>
+      <label class="check" style="margin-top:14px"><input type="checkbox" id="keep-search"><span><span data-t="keepSearch"></span><br><span class="soft small" data-t="keepSearchHint"></span></span></label>
+      <label data-t="minSeconds" for="min-seconds"></label>
+      <input type="number" id="min-seconds" min="3" max="25" style="max-width:120px">
+      <p class="soft small" style="margin-top:12px"><span data-t="welcomeNever"></span> <span data-t="loggedInNote"></span></p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="margin-top:0" data-t="secAI"></h2>
+      <label data-t="provider" for="provider"></label>
+      <select id="provider"><option value="none" data-t="providerNone"></option><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic Claude</option><option value="openai">OpenAI</option></select>
+      <div id="ai-fields">
+        <label for="key"><span data-t="apiKey"></span> · <a id="key-link" target="_blank" rel="noreferrer" data-t="getKey"></a></label>
+        <input type="password" id="key" autocomplete="off" spellcheck="false">
+        <p class="soft small" data-t="keyHint"></p>
+        <label data-t="model" for="model"></label>
+        <div class="row"><input type="text" id="model" list="models" class="grow" style="width:auto"><datalist id="models"></datalist><button id="check" data-t="checkKey"></button></div>
+        <p id="check-msg" class="msg"></p>
+        <label class="check"><input type="checkbox" id="auto-sort"><span><span data-t="autoSort"></span><br><span class="soft small" data-t="autoSortHint"></span></span></label>
+        <label data-t="sortHour" for="sort-hour"></label>
+        <input type="number" id="sort-hour" min="0" max="23" style="max-width:120px">
+      </div>
+      <label data-t="instructions" for="instructions"></label>
+      <textarea id="instructions" data-tp="instructionsHint"></textarea>
+      <label class="check"><input type="checkbox" id="auto-download"><span data-t="autoDownload"></span></label>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="margin-top:0" data-t="secData"></h2>
+      <label data-t="retention" for="retention"></label>
+      <input type="number" id="retention" min="1" max="3650" style="max-width:120px">
+      <p style="margin-top:14px"><button id="reset" class="danger" data-t="resetSettings"></button></p>
+      <p class="soft small" style="margin-top:12px"><a href="../PRIVACY.md" target="_blank" rel="noreferrer" data-t="privacy"></a></p>
+    </div>
+
+    <p style="margin-top:20px"><button id="save" class="primary" data-t="save"></button> <span id="save-msg" class="msg"></span></p>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

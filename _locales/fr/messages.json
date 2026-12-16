@@ -1,0 +1,5 @@
+{
+  "name": { "message": "Journal des pages" },
+  "short": { "message": "Journal" },
+  "description": { "message": "Un journal privé des pages que vous lisez. Le soir, une IA de votre choix peut le résumer. Tout reste sur votre ordinateur." }
+}

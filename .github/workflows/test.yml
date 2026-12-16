@@ -1,0 +1,26 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run zip
+      - uses: actions/upload-artifact@v4
+        with: { name: page-journal-zip, path: dist/*.zip }
+  release:
+    # Push a tag like v0.2.0: the zip is attached to a new release.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run zip
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes "Download the zip, unzip it, then follow the Install steps in the README."
+        env: { GH_TOKEN: "${{ github.token }}" }
